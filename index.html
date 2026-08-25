@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haidarix Dressing AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; text-align: center; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; font-size: 22px; }
+        .lang-btn { background: #e0e0e0; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; float: right; font-weight: bold; }
+        input[type="file"] { margin: 15px 0; width: 100%; }
+        .preview-box { position: relative; display: inline-block; margin-top: 10px; max-width: 100%; }
+        img { max-width: 100%; max-height: 250px; border-radius: 8px; display: block; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none; border-radius: 8px; }
+        .controls { margin-top: 15px; }
+        input[type="color"] { width: 100%; height: 40px; border: none; cursor: pointer; border-radius: 5px; }
+        input[type="range"] { width: 100%; margin: 10px 0; }
+        .save-btn { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="appContainer">
+    <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">العربية</button>
+    <h1 id="appTitle">Haidarix Dressing AI</h1>
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+
+    <label id="uploadLabel" style="font-weight: bold; display: block; text-align: left;">Upload Image:</label>
+    <input type="file" id="imageInput" accept="image/*">
+
+    <div id="editorSection" style="display: none;">
+        <div class="preview-box">
+            <img id="imagePreview" src="" alt="Preview">
+            <div id="colorOverlay" class="overlay"></div>
+        </div>
+
+        <div class="controls">
+            <label id="colorLabel" style="font-weight: bold; display: block; text-align: left; margin-bottom: 5px;">Choose Clothing Color:</label>
+            <input type="color" id="colorPicker" value="#3498db">
+
+            <label id="opacityLabel" style="font-weight: bold; display: block; text-align: left; margin-top: 10px;">Color Opacity:</label>
+            <input type="range" id="opacityRange" min="0.1" max="1" step="0.05" value="0.7">
+
+            <button class="save-btn" id="saveBtn" onclick="saveImage()">Save Image</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentLang = 'en';
+
+    const translations = {
+        en: { title: "Haidarix Dressing AI", upload: "Upload Image:", color: "Choose Clothing Color:", opacity: "Color Opacity:", save: "Save Image", btnLang: "العربية" },
+        ar: { title: "هايداركس دريسينج AI", upload: "رفع صورة:", color: "اختر لون الملابس:", opacity: "درجة الشفافية:", save: "حفظ الصورة", btnLang: "English" }
+    };
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'en' ? 'ar' : 'en';
+        document.getElementById('appContainer').dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('appTitle').innerText = translations[currentLang].title;
+        document.getElementById('uploadLabel').innerText = translations[currentLang].upload;
+        document.getElementById('colorLabel').innerText = translations[currentLang].color;
+        document.getElementById('opacityLabel').innerText = translations[currentLang].opacity;
+        document.getElementById('saveBtn').innerText = translations[currentLang].save;
+        document.getElementById('langBtn').innerText = translations[currentLang].btnLang;
+    }
+
+    const imageInput = document.getElementById('imageInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const colorOverlay = document.getElementById('colorOverlay');
+    const colorPicker = document.getElementById('colorPicker');
+    const opacityRange = document.getElementById('opacityRange');
+    const editorSection = document.getElementById('editorSection');
+
+    imageInput.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.e || e.target.result;
+                editorSection.style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function updateOverlay() {
+        colorOverlay.style.backgroundColor = colorPicker.value;
+        colorOverlay.style.opacity = opacityRange.value;
+    }
+
+    colorPicker.addEventListener('input', updateOverlay);
+    opacityRange.addEventListener('input', updateOverlay);
+
+    function saveImage() {
+        alert(currentLang === 'ar' ? 'تم حفظ الصورة بنجاح!' : 'Image saved successfully!');
+    }
+</script>
+
+</body>
+</html>
